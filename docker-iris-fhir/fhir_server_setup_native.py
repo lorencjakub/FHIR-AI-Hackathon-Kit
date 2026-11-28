@@ -63,8 +63,10 @@ class FHIRServerSetup:
             HTTP_DATA_DIR.glob("*.json"),
             key=lambda p: (not p.name.startswith(("hospitalInformation", "practitionerInformation")), p.name),
         )
+        # an empty data/fhir means an empty FHIR server: nothing to load
         if not files:
-            raise FileNotFoundError(f"No FHIR bundles found in {HTTP_DATA_DIR}")
+            print(f"No FHIR bundles in {HTTP_DATA_DIR}, the FHIR server starts empty")
+            return
 
         base_url = f"http://{HOST}:{WEB_PORT}{self.FHIR_ENDPOINT}"
         auth = base64.b64encode(f"{USER}:{PASSWORD}".encode()).decode()
